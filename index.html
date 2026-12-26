@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Divididos: Último Refugio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" width="1280" height="720" aria-label="Juego de supervivencia 2D"></canvas>
+
+    <section id="title-screen" class="overlay">
+      <div class="title-card">
+        <div class="eyebrow">PROYECTO 199-Δ</div>
+        <h1>DIVIDIDOS</h1>
+        <p class="subtitle">EL ÚLTIMO REFUGIO</p>
+        <div class="warning">EL CONTACTO ESTÁ PROHIBIDO · EL ABASTO ES LIMITADO</div>
+        <button id="start-btn" class="primary-btn">ENTRAR A LA ZONA</button>
+      </div>
+    </section>
+
+    <div id="hud" class="hidden">
+      <div class="top-bar">
+        <div class="identity">
+          <div class="portrait" id="portrait"><span>V</span></div>
+          <div><small>ZONA NORTE</small><strong id="zone-name">ASENTAMIENTO VARÓN</strong></div>
+        </div>
+        <div class="objective">
+          <span>OBJETIVO PRINCIPAL</span>
+          <strong id="objective-text">Recolecta 3 suministros</strong>
+          <div class="progress"><i id="objective-bar"></i></div>
+        </div>
+        <div class="day-clock"><small>DÍA</small><strong id="day">01</strong><span id="time">08:00</span></div>
+      </div>
+
+      <div class="status">
+        <div class="bar-row"><b>VIDA</b><div class="meter hp"><i id="hp-bar"></i></div><span id="hp-text">100</span></div>
+        <div class="bar-row"><b>Hambre</b><div class="meter food"><i id="food-bar"></i></div><span id="food-text">100</span></div>
+        <div class="bar-row"><b>Agua</b><div class="meter water"><i id="water-bar"></i></div><span id="water-text">100</span></div>
+      </div>
+
+      <div class="inventory">
+        <div class="inv-title">MOCHILA <span id="bag-count">0/8</span></div>
+        <div id="slots" class="slots"></div>
+      </div>
+
+      <div id="prompt" class="prompt hidden"></div>
+      <button id="pause-btn" class="icon-btn" aria-label="Pausar">Ⅱ</button>
+    </div>
+
+    <section id="pause-screen" class="overlay hidden">
+      <div class="pause-card">
+        <div class="eyebrow">SISTEMA</div>
+        <h2>PAUSADO</h2>
+        <button id="resume-btn" class="primary-btn">CONTINUAR</button>
+        <button id="restart-btn" class="secondary-btn">REINICIAR</button>
+      </div>
+    </section>
+
+    <section id="end-screen" class="overlay hidden">
+      <div class="pause-card">
+        <div class="eyebrow" id="end-eyebrow">MISIÓN COMPLETADA</div>
+        <h2 id="end-title">REFUGIO RESTAURADO</h2>
+        <p id="end-copy"></p>
+        <button id="again-btn" class="primary-btn">JUGAR DE NUEVO</button>
+      </div>
+    </section>
+
+    <div id="mobile-controls" class="hidden">
+      <div id="joystick"><div id="stick"></div></div>
+      <button id="action-btn">●<small>USAR</small></button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
